@@ -1,14 +1,40 @@
-use std::io;
+use std::{cmp::Ordering, io};
 use rand::Rng;
 
+
 fn main(){ 
-    println!("Guess the number(0-10)!");
-    println!("Please input your guess : ");
-    let mut guess = String::new();
-    io::stdin()
-    .read_line(&mut guess)
-    .expect("Failed operation!");
-    println!("You guessed : {}",guess.trim());
-    let secret_number = rand::rng().random_range(0..=10);
-    println!("The secret_number : {}",secret_number);
+    println!("Guessing_game");
+
+    let secret_number= rand::rng().random_range(0..=100);
+
+    loop{ 
+        println!("Please input your guess(1-100) or type (I QUIT!) exactly : ");
+        let mut guess=String::new();
+        io::stdin()
+        .read_line(&mut guess)
+        .expect("Failed operation!");
+
+    let guess = guess.trim();
+
+    if guess == "I QUIT"{ 
+        println!("Haha! Loser...");
+        break;
+    }
+
+    let guess: u32=match guess.parse(){ 
+        Ok(num)=>num,
+        Err(_)=>continue
+    };
+        
+    println!("You guessed : {}",guess);
+        
+    match guess.cmp(&secret_number){ 
+        Ordering::Less=>println!("Too small"),
+        Ordering::Greater=>println!("Too large"),
+        Ordering::Equal=>{ 
+            println!("You win");
+            break;
+        }
+      } 
+   }
 }
